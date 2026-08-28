@@ -1,0 +1,96 @@
+<div class="p-4">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+    <p-inputGroup [style]="{ 'max-width': '420px' }">
+      <input type="text" pInputText placeholder="Personel ad soyad ara..."
+             [(ngModel)]="arama" (ngModelChange)="ara()" />
+      <button type="button" pButton icon="pi pi-times" severity="secondary"
+              (click)="arama=''; getir()"></button>
+    </p-inputGroup>
+
+    <p-dropdown
+      [options]="cihazTuru"
+      [(ngModel)]="seciliTur"
+      placeholder="Tüm Cihaz Türleri"
+      [showClear]="true"
+      (onChange)="filtre()">
+    </p-dropdown>
+
+    <button pButton icon="pi pi-plus" label="Yeni Ekle"
+            (click)="formAcik = true"></button>
+  </div>
+
+  <p-table [value]="list" dataKey="idZimmet" editMode="row">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Personel</th>
+        <th>Cihaz Türü</th>
+        <th>Cihaz Açıklama</th>
+        <th style="width:8rem"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-z let-editing="editing">
+      <tr [pEditableRow]="z">
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="z.adSoyad"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ z.adSoyad }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="z.cihazTuru"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ z.cihazTuru }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="z.cihazAciklama"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ z.cihazAciklama }}</ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td style="display:flex; gap:0.5rem;">
+          <button *ngIf="!editing" pButton pInitEditableRow icon="pi pi-pencil"
+                  severity="secondary"></button>
+          <button *ngIf="!editing" pButton icon="pi pi-trash"
+                  severity="danger" (click)="sil(z.idZimmet)"></button>
+
+          <button *ngIf="editing" pButton pSaveEditableRow icon="pi pi-check"
+                  severity="success"
+                  (click)="yeni = z; seciliPersonelId = z.idZimmet; guncelle()"></button>
+          <button *ngIf="editing" pButton pCancelEditableRow icon="pi pi-times"
+                  severity="secondary"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="4">Kayıt bulunamadı.</td></tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-sidebar [(visible)]="formAcik" position="right" [style]="{ width: '360px' }">
+  <h3 class="mb-3">Yeni Zimmet Ekle</h3>
+
+  <div class="p-fluid">
+    <div class="mb-3">
+      <label class="block mb-1">Ad Soyad</label>
+      <input pInputText [(ngModel)]="yeni.adSoyad" placeholder="Ad soyad" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Cihaz Türü</label>
+      <input pInputText [(ngModel)]="yeni.cihazTuru" placeholder="Cihaz türü" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Cihaz Açıklama</label>
+      <input pInputText [(ngModel)]="yeni.cihazAciklama" placeholder="Açıklama" />
+    </div>
+    <button pButton label="Kaydet" icon="pi pi-check" (click)="ekle()"></button>
+  </div>
+</p-sidebar>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

@@ -1,0 +1,8 @@
+{
+  "/PersonelHesap": { "target": "http://localhost:8080", "secure": false },
+  "/Personel":      { "target": "http://localhost:8080", "secure": false },
+  "/Zimmet":        { "target": "http://localhost:8080", "secure": false },
+  "/HesapTanim":    { "target": "http://localhost:8080", "secure": false },
+  "/Kamera":        { "target": "http://localhost:8080", "secure": false },
+  "/SatisGecmisi":  { "target": "http://localhost:8080", "secure": false }
+}

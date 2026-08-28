@@ -1,0 +1,7 @@
+:host ::ng-deep tr.satir-aktif > td {
+  background-color: #dcfce7;   /* açık yeşil */
+}
+
+:host ::ng-deep tr.satir-pasif > td {
+  background-color: #fee2e2;   /* açık kırmızı */
+}

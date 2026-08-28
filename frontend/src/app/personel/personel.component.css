@@ -1,0 +1,18 @@
+:host ::ng-deep .p-datatable {
+  width: 100%;
+  table-layout: fixed;
+}
+
+:host ::ng-deep .p-datatable td {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+:host ::ng-deep p-inputgroup,
+:host ::ng-deep .p-inputgroup {
+  width: 420px;
+  max-width: 100%;
+  flex: 0 0 auto;
+}

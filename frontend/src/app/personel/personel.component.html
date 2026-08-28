@@ -1,0 +1,105 @@
+<div class="p-4">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+
+  <p-inputGroup [style]="{ 'max-width': '420px' }">
+    <input type="text" pInputText placeholder="Personel ad soyad ara..."
+           [(ngModel)]="arama" (ngModelChange)="ara()" />
+    <button type="button" pButton icon="pi pi-times" severity="secondary"
+            (click)="arama=''; getir()"></button>
+  </p-inputGroup>
+
+  <!-- YENİ: Departman filtresi -->
+  <p-dropdown
+    [options]="departmanlar"
+    [(ngModel)]="seciliDepartman"
+    placeholder="Tüm Departmanlar"
+    [showClear]="true"
+    (onChange)="departmanaGoreGetir()">
+  </p-dropdown>
+
+  <button pButton icon="pi pi-plus" label="Yeni Ekle"
+          (click)="formAcik = true"></button>
+</div>
+
+  <p-table [value]="list" dataKey="idPersonel" editMode="row">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Ad Soyad</th><th>Departman</th><th>İş No</th><th>Cep No</th>
+        <th style="width:8rem"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-p let-editing="editing">
+      <tr [pEditableRow]="p">
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="p.adSoyad"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ p.adSoyad }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="p.departman"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ p.departman }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="p.isNo"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ p.isNo }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="p.cepNo"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ p.cepNo }}</ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td style="display:flex; gap:0.5rem;">
+          <button *ngIf="!editing" pButton pInitEditableRow icon="pi pi-pencil"
+                  severity="secondary"></button>
+          <button *ngIf="!editing" pButton icon="pi pi-trash"
+                  severity="danger" (click)="sil(p.idPersonel)"></button>
+
+          <button *ngIf="editing" pButton pSaveEditableRow icon="pi pi-check"
+                  severity="success"
+                  (click)="yeni = p; seciliPersonelId = p.idPersonel; guncelle()"></button>
+          <button *ngIf="editing" pButton pCancelEditableRow icon="pi pi-times"
+                  severity="secondary"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="5">Kayıt bulunamadı.</td></tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-sidebar [(visible)]="formAcik" position="right" [style]="{ width: '360px' }">
+  <h3 class="mb-3">Yeni Personel Ekle</h3>
+  <div class="p-fluid">
+    <div class="mb-3">
+      <label class="block mb-1">Ad Soyad</label>
+      <input pInputText [(ngModel)]="yeni.adSoyad" placeholder="Ad soyad" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Departman</label>
+      <input pInputText [(ngModel)]="yeni.departman" placeholder="Departman" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">İş No</label>
+      <input pInputText [(ngModel)]="yeni.isNo" placeholder="İş no" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Cep No</label>
+      <input pInputText [(ngModel)]="yeni.cepNo" placeholder="Cep no" />
+    </div>
+    <button pButton label="Kaydet" icon="pi pi-check" (click)="ekle()"></button>
+  </div>
+</p-sidebar>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

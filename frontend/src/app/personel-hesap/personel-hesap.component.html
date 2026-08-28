@@ -1,0 +1,98 @@
+<div class="p-4">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+    <p-inputGroup [style]="{ 'max-width': '420px' }">
+      <input type="text" pInputText placeholder="Personel ad soyad ara..."
+             [(ngModel)]="arama" (ngModelChange)="ara()" />
+      <button type="button" pButton icon="pi pi-times" severity="secondary"
+              (click)="arama=''; getir()"></button>
+    </p-inputGroup>
+
+    <p-dropdown
+      [options]="hesapAdi"
+      [(ngModel)]="seciliHesap"
+      placeholder="Tüm Hesaplar"
+      [showClear]="true"
+      (onChange)="filtre()">
+    </p-dropdown>
+
+    <button pButton icon="pi pi-plus" label="Yeni Ekle"
+            (click)="formAcik = true"></button>
+  </div>
+
+
+  
+  <p-table [value]="liste" dataKey="idPersonelHesap" editMode="row">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Personel</th>
+        <th>Hesap Adı</th>
+        <th>Hesap Açıklama</th>
+        <th style="width:8rem"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-h let-editing="editing">
+      <tr [pEditableRow]="h">
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="h.adSoyad"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ h.adSoyad }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="h.hesapAdi"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ h.hesapAdi }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="h.hesapAciklama"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ h.hesapAciklama }}</ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td style="display:flex; gap:0.5rem;">
+          <button *ngIf="!editing" pButton pInitEditableRow icon="pi pi-pencil"
+                  severity="secondary"></button>
+          <button *ngIf="!editing" pButton icon="pi pi-trash"
+                  severity="danger" (click)="sil(h.idPersonelHesap)"></button>
+
+          <button *ngIf="editing" pButton pSaveEditableRow icon="pi pi-check"
+                  severity="success"
+                  (click)="yeni = h; seciliPersonelId = h.idPersonelHesap; guncelle()"></button>
+          <button *ngIf="editing" pButton pCancelEditableRow icon="pi pi-times"
+                  severity="secondary"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="4">Kayıt bulunamadı.</td></tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-sidebar [(visible)]="formAcik" position="right" [style]="{ width: '360px' }">
+  <h3 class="mb-3">Yeni Hesap Ekle</h3>
+
+  <div class="p-fluid">
+    <div class="mb-3">
+      <label class="block mb-1">Ad Soyad</label>
+      <input pInputText [(ngModel)]="yeni.adSoyad" placeholder="Ad soyad" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Hesap Adı</label>
+      <input pInputText [(ngModel)]="yeni.hesapAdi" placeholder="Hesap adı" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Hesap Açıklama</label>
+      <input pInputText [(ngModel)]="yeni.hesapAciklama" placeholder="Açıklama" />
+    </div>
+    <button pButton label="Kaydet" icon="pi pi-check" (click)="ekle()"></button>
+  </div>
+</p-sidebar>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

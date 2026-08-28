@@ -1,0 +1,122 @@
+<div class="p-4">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+    <p-dropdown
+      [options]="malzemeTurleri"
+      [(ngModel)]="seciliTur"
+      placeholder="Tüm Malzemeler"
+      [showClear]="true"
+      (onChange)="liste()">
+    </p-dropdown>
+
+    <button pButton icon="pi pi-plus" label="Yeni Ekle"
+            (click)="formAcik = true"></button>
+  </div>
+
+  <p-table [value]="satis" dataKey="idSatisGecmisi" editMode="row"
+         sortField="tarih" [sortOrder]="1">
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="tarih">Tarih <p-sortIcon field="tarih"></p-sortIcon></th>
+        <th>Departman</th>
+        <th>Malzeme Adı</th>
+        <th>Malzeme Özellik</th>
+        <th>Miktar</th>
+        <th>Birim Fiyat</th>
+        <th style="width:8rem"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-s let-editing="editing">
+      <tr [pEditableRow]="s">
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText style="width:100%" [(ngModel)]="s.tarih" /></ng-template>
+            <ng-template pTemplate="output">{{ s.tarih }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText style="width:100%" [(ngModel)]="s.departman" /></ng-template>
+            <ng-template pTemplate="output">{{ s.departman }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText style="width:100%" [(ngModel)]="s.malzemeAdi" /></ng-template>
+            <ng-template pTemplate="output">{{ s.malzemeAdi }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><textarea pInputTextarea style="width:100%; resize:vertical; overflow-wrap:anywhere;" rows="2" [(ngModel)]="s.malzemeOzellik"></textarea></ng-template>
+            <ng-template pTemplate="output">{{ s.malzemeOzellik }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText type="number" style="width:100%" [(ngModel)]="s.miktar" /></ng-template>
+            <ng-template pTemplate="output">{{ s.miktar }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText type="number" style="width:100%" [(ngModel)]="s.birimFiyat" /></ng-template>
+            <ng-template pTemplate="output">{{ s.birimFiyat }}₺</ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td style="display:flex; gap:0.5rem;">
+          <button *ngIf="!editing" pButton pInitEditableRow icon="pi pi-pencil"
+                  severity="secondary"></button>
+          <button *ngIf="!editing" pButton icon="pi pi-trash"
+                  severity="danger" (click)="sil(s.idSatisGecmisi)"></button>
+
+          <button *ngIf="editing" pButton pSaveEditableRow icon="pi pi-check"
+                  severity="success"
+                  (click)="yeni = s; seciliSatisId = s.idSatisGecmisi; guncelle()"></button>
+          <button *ngIf="editing" pButton pCancelEditableRow icon="pi pi-times"
+                  severity="secondary"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="7">Kayıt bulunamadı.</td></tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-sidebar [(visible)]="formAcik" position="right" [style]="{ width: '360px' }">
+  <h3 class="mb-3">Yeni Satış Ekle</h3>
+
+  <div class="p-fluid">
+    <div class="mb-3">
+  <label class="block mb-1">Tarih</label>
+  <input pInputText type="date" [(ngModel)]="yeni.tarih" />
+</div>
+    <div class="mb-3">
+      <label class="block mb-1">Departman</label>
+      <input pInputText [(ngModel)]="yeni.departman" placeholder="Departman" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Malzeme Adı</label>
+      <input pInputText [(ngModel)]="yeni.malzemeAdi" placeholder="Malzeme adı" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Malzeme Özellik</label>
+      <input pInputText [(ngModel)]="yeni.malzemeOzellik" placeholder="Özellik" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Miktar</label>
+      <input pInputText type="number" [(ngModel)]="yeni.miktar" placeholder="Miktar" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Birim Fiyat</label>
+      <input pInputText type="number" [(ngModel)]="yeni.birimFiyat" placeholder="Birim fiyat" />
+    </div>
+    <button pButton label="Kaydet" icon="pi pi-check" (click)="ekle()"></button>
+  </div>
+</p-sidebar>
+
+<p-toast></p-toast>

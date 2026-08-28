@@ -1,0 +1,107 @@
+<div class="p-4">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+
+  <span class="p-input-icon-left">
+    <i class="pi pi-search"></i>
+    <input pInputText type="text" placeholder="İsim veya IP ara..."
+           #aramaKutusu (input)="ara(aramaKutusu.value)" />
+  </span>
+
+  <button pButton icon="pi pi-plus" label="Yeni Ekle"
+          (click)="formAcik = true"></button>
+</div>
+
+  <p-table [value]="kameraListesi" dataKey="idKamera" editMode="row">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:8rem">Kamera No</th>
+        <th>Kamera Adı</th>
+        <th>Kamera IP</th>
+        <th>Durum</th>
+        <th style="width:8rem"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-k let-editing="editing">
+      <tr [pEditableRow]="k"
+          [ngClass]="k.kameraDurum === 'Aktif' ? 'satir-aktif' : 'satir-pasif'">
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input type="number" pInputText style="width:100%" [(ngModel)]="k.kameraNo" /></ng-template>
+            <ng-template pTemplate="output">{{ k.kameraNo }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText style="width:100%" [(ngModel)]="k.kameraAdi" /></ng-template>
+            <ng-template pTemplate="output">{{ k.kameraAdi }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input"><input pInputText style="width:100%" [(ngModel)]="k.kameraIp" /></ng-template>
+            <ng-template pTemplate="output">{{ k.kameraIp }}</ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <p-dropdown [options]="durumSecenekleri" [(ngModel)]="k.kameraDurum"
+                          placeholder="Seçiniz" [style]="{ width: '100%' }"></p-dropdown>
+            </ng-template>
+            <ng-template pTemplate="output">
+              <p-tag [value]="k.kameraDurum"
+                     [severity]="k.kameraDurum === 'Aktif' ? 'success' : 'danger'"></p-tag>
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td style="display:flex; gap:0.5rem;">
+          <button *ngIf="!editing" pButton pInitEditableRow icon="pi pi-pencil"
+                  severity="secondary"></button>
+          <button *ngIf="!editing" pButton icon="pi pi-trash"
+                  severity="danger" (click)="seciliKamera = k.idKamera; sil()"></button>
+
+          <button *ngIf="editing" pButton pSaveEditableRow icon="pi pi-check"
+                  severity="success"
+                  (click)="yeni = k; seciliKamera = k.idKamera; guncelle()"></button>
+          <button *ngIf="editing" pButton pCancelEditableRow icon="pi pi-times"
+                  severity="secondary"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="5">Kayıt bulunamadı.</td></tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-sidebar [(visible)]="formAcik" position="right" [style]="{ width: '360px' }">
+  <h3 class="mb-3">Yeni Kamera Ekle</h3>
+
+  <div class="p-fluid">
+    <div class="mb-3">
+      <label class="block mb-1">Kamera No</label>
+      <input type="number" pInputText [(ngModel)]="yeni.kameraNo" placeholder="Kamera no" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Kamera Adı</label>
+      <input pInputText [(ngModel)]="yeni.kameraAdi" placeholder="Kamera adı" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Kamera IP</label>
+      <input pInputText [(ngModel)]="yeni.kameraIp" placeholder="192.168.1.10" />
+    </div>
+    <div class="mb-3">
+      <label class="block mb-1">Durum</label>
+      <p-dropdown [options]="durumSecenekleri" [(ngModel)]="yeni.kameraDurum"
+                  placeholder="Seçiniz" [style]="{ width: '100%' }"></p-dropdown>
+    </div>
+    <button pButton label="Kaydet" icon="pi pi-check" (click)="ekle(); formAcik = false"></button>
+  </div>
+</p-sidebar>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>
