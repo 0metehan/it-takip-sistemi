@@ -8,6 +8,12 @@
            #aramaKutusu (input)="ara(aramaKutusu.value)" />
   </span>
 
+  <p-dropdown [options]="durumSecenekleri" [(ngModel)]="seciliDurum"
+            placeholder="Duruma göre filtrele" [showClear]="true"
+            (onChange)="durumFiltrele($event.value)"
+            (onClear)="durumFiltrele(null)">
+</p-dropdown>
+
   <button pButton icon="pi pi-plus" label="Yeni Ekle"
           (click)="formAcik = true"></button>
 </div>

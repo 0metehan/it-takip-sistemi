@@ -18,7 +18,7 @@ export class KameraComponent {
   yeni: any = { kameraNo: null, kameraAdi: '', kameraIp: '', kameraDurum: '' }
   formAcik = false;
   durumSecenekleri: string[] = ['Aktif', 'Pasif'];
-
+  seciliDurum: string | null = null;
   ngOnInit() {
     this.getir();
   }
@@ -75,6 +75,14 @@ export class KameraComponent {
     this.service.filtrele(temiz).subscribe(data => this.kameraListesi = data);
   } else {
     this.service.getir().subscribe(data => this.kameraListesi = data);
+  }
+}
+
+durumFiltrele(durum: string | null) {
+  if (durum) {
+    this.service.durumGetir(durum).subscribe(data => this.kameraListesi = data);
+  } else {
+    this.getir();   
   }
 }
 }

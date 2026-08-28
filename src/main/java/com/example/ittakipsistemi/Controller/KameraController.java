@@ -41,4 +41,10 @@ public class KameraController {
         return service.kameraFiltrele(arama);
     }
 
+    @GetMapping("/durum/{kameraDurum}")
+    public List<Kamera> kameraDurumGetir(@PathVariable String kameraDurum){
+        return service.kameraDurumGetir(kameraDurum);
+    }
+
+
 }

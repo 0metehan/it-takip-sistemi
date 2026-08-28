@@ -31,5 +31,9 @@ export class KameraService extends BaseService {
   filtrele(arama: string): Observable<any[]> {
   return this.get<any[]>(`filtrele?arama=${encodeURIComponent(arama)}`);
 }
+
+durumGetir(kameraDurum: string): Observable<any[]> {
+  return this.get<any[]>(`durum/${encodeURIComponent(kameraDurum)}`);
+}
   
 }

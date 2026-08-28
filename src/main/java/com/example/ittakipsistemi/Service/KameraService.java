@@ -43,4 +43,10 @@ public class KameraService {
     public List<Kamera> kameraFiltrele(String arama){
         return repository.kameraFiltrele(arama);
     }
+
+    public List<Kamera> kameraDurumGetir (String kameraDurum){
+        return repository.kameraDurumGetir(kameraDurum);
+    }
+
+
 }

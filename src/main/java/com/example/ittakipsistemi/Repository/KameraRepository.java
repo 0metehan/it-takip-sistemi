@@ -17,4 +17,8 @@ public interface KameraRepository extends JpaRepository<Kamera, Integer> {
             "ORDER BY k.kameraNo ASC")
     List<Kamera> kameraFiltrele(@Param("arama") String arama);
 
+    @Query("SELECT k FROM Kamera k WHERE k.kameraDurum=:kameraDurum")
+    List<Kamera> kameraDurumGetir (@Param("kameraDurum")String kameraDurum);
+
+
 }
